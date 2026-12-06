@@ -57,4 +57,9 @@ jobs:
     - run: cargo test -p raft -p raft-proto --no-default-features --features prost-codec -- --nocapture
     # A downstream crate that enables `protobuf-build/grpcio-prost-codec` must still get
     # Prost 0.14 code from raft-proto.
+    # The check is only valid if both use the same protobuf-build package, so Cargo merges
+    # their features. Fail if the two manifests point at different sources.
+    - run: >-
+        cargo metadata --manifest-path ci/grpcio-prost-downstream/Cargo.toml --format-version 1
+        | jq -e '[.packages[] | select(.name == "protobuf-build")] | length == 1'
     - run: cargo test --manifest-path ci/grpcio-prost-downstream/Cargo.toml -- --nocapture
