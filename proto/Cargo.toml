@@ -18,12 +18,8 @@ protobuf-codec = ["protobuf-build/protobuf-codec", "bytes", "protobuf/bytes"]
 prost-codec = ["protobuf-build/prost-codec", "prost", "lazy_static"]
 
 [build-dependencies.protobuf-build]
-# Pinned to tikv/protobuf-build#82, which adds `Builder::grpcio_prost_generator`.
-# `cargo publish` keeps the version and drops the Git source. Remove the Git
-# source after protobuf-build 0.16.1 is on crates.io.
+# 0.16.1 adds `Builder::grpcio_prost_generator`.
 version = "0.16.1"
-git = "https://github.com/nolouch/protobuf-build"
-rev = "93e9553c2ee3a4bc242d4aaf7e90b56de688be1f"
 default-features = false
 
 [dependencies]
